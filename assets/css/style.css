@@ -202,8 +202,8 @@ p {
 .info-box.show,
 .contact-container form.show,
 .resume-box.show {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /*======================================

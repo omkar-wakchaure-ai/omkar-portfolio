@@ -7,10 +7,8 @@ function revealOnScroll() {
     );
 
     revealElements.forEach((element) => {
-        // Force add show state class to guarantee visibility
+        // Add show state class to guarantee visibility
         element.classList.add("show");
-        element.style.opacity = "1";
-        element.style.transform = "translateY(0)";
     });
 }
 

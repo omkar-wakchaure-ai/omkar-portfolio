@@ -3,8 +3,12 @@
 // LOAD TRIGGER GUARD (Ensures execution)
 // ======================================
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeLogoSlideshow);
-} else {
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof initializeLogoSlideshow === "function") {
+            initializeLogoSlideshow();
+        }
+    });
+} else if (typeof initializeLogoSlideshow === "function") {
     initializeLogoSlideshow();
 }
 
@@ -57,47 +61,134 @@ document.querySelectorAll(".btn, .btn2").forEach(button => {
     }
 });
 // ======================================
-// CERTIFICATE FILTER ENGINE
+// CERTIFICATE FILTER ENGINE + SHOW MORE
 // ======================================
 
 document.addEventListener("DOMContentLoaded", () => {
     const filterButtons = document.querySelectorAll(".filter-btn");
     const certificateCards = document.querySelectorAll(".certificate-card");
+    const showMoreBtn = document.getElementById("showMoreBtn");
+    const VISIBLE_LIMIT = 8;
 
-    console.log("🔍 Filter Engine Initialized. Buttons found:", filterButtons.length, "Cards found:", certificateCards.length);
+    let currentFilter = "all";
+    let showAll = false;
+
+    const setCardVisibility = (card, visible) => {
+        clearTimeout(card._hideTimer);
+        if (visible) {
+            card.style.display = "flex";
+            requestAnimationFrame(() => {
+                card.classList.remove("is-hidden");
+            });
+        } else {
+            card.classList.add("is-hidden");
+            card._hideTimer = setTimeout(() => {
+                if (card.classList.contains("is-hidden")) {
+                    card.style.display = "none";
+                }
+            }, 300);
+        }
+    };
+
+    const applyFilters = () => {
+        let matchingCount = 0;
+
+        certificateCards.forEach(card => {
+            const cardCategory = card.getAttribute("data-category");
+            const matches = currentFilter === "all" || cardCategory === currentFilter;
+
+            if (!matches) {
+                setCardVisibility(card, false);
+                return;
+            }
+
+            matchingCount++;
+
+            if (currentFilter === "all" && !showAll && matchingCount > VISIBLE_LIMIT) {
+                setCardVisibility(card, false);
+            } else {
+                setCardVisibility(card, true);
+            }
+        });
+
+        if (showMoreBtn) {
+            const needsToggle = currentFilter === "all" && certificateCards.length > VISIBLE_LIMIT;
+            showMoreBtn.style.display = needsToggle ? "inline-flex" : "none";
+            showMoreBtn.textContent = showAll ? "Show Less" : "Show More";
+        }
+    };
 
     filterButtons.forEach(button => {
         button.addEventListener("click", () => {
-            // 1. Fix Button Highlights
             filterButtons.forEach(btn => btn.classList.remove("active"));
             button.classList.add("active");
 
-            const filterValue = button.getAttribute("data-filter");
-            console.log("🎯 Filter Clicked:", filterValue);
-
-            // 2. Filter the Cards
-            certificateCards.forEach(card => {
-                const cardCategory = card.getAttribute("data-category");
-
-                if (filterValue === "all" || cardCategory === filterValue) {
-                    // Show matching cards smoothly
-                    card.style.display = "block"; 
-                    setTimeout(() => {
-                        card.style.opacity = "1";
-                        card.style.transform = "scale(1)";
-                    }, 10);
-                } else {
-                    // Hide non-matching cards smoothly
-                    card.style.opacity = "0";
-                    card.style.transform = "scale(0.8)";
-                    setTimeout(() => {
-                        card.style.display = "none";
-                    }, 300); // Matches the transition delay
-                }
-            });
+            currentFilter = button.getAttribute("data-filter");
+            showAll = false;
+            applyFilters();
         });
     });
+
+    if (showMoreBtn) {
+        showMoreBtn.addEventListener("click", () => {
+            showAll = !showAll;
+            applyFilters();
+        });
+    }
+
+    applyFilters();
 });
+
+// ======================================
+// CERTIFICATE LIGHTBOX
+// ======================================
+
+document.addEventListener("DOMContentLoaded", () => {
+    const lightbox = document.getElementById("certificateLightbox");
+    if (!lightbox) return;
+
+    const lightboxImg = lightbox.querySelector(".lightbox-img");
+    const closeTargets = lightbox.querySelectorAll("[data-lightbox-close]");
+
+    const openLightbox = (src, alt) => {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || "Certificate preview";
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("lightbox-open");
+    };
+
+    const closeLightbox = () => {
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("lightbox-open");
+        setTimeout(() => {
+            lightboxImg.src = "";
+        }, 300);
+    };
+
+    document.querySelectorAll(".certificate-card").forEach(card => {
+        const img = card.querySelector(".certificate-image img");
+        const viewBtn = card.querySelector(".certificate-btn");
+        const thumb = card.querySelector(".certificate-image");
+
+        const open = () => {
+            if (img) openLightbox(img.src, img.alt);
+        };
+
+        if (thumb) thumb.addEventListener("click", open);
+        if (viewBtn) viewBtn.addEventListener("click", open);
+    });
+
+    closeTargets.forEach(target => target.addEventListener("click", closeLightbox));
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && lightbox.classList.contains("active")) {
+            closeLightbox();
+        }
+    });
+});
+
 // ======================================
 // DUAL-CIRCLE CURSOR CONTROLLER
 // ======================================

@@ -2,7 +2,7 @@
 // 3D CARD HOVER EFFECT
 // ======================================
 const cards = document.querySelectorAll(
-    ".skill-card, .project-card, .certificate-card, .achievement-card, .education-card"
+    ".project-card, .achievement-card, .education-card"
 );
 
 cards.forEach((card) => {
