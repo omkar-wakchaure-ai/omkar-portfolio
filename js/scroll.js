@@ -1,32 +1,67 @@
 // =========================
 // SCROLL REVEAL ANIMATION
 // =========================
-function revealOnScroll() {
-    const revealElements = document.querySelectorAll(
-        ".title, .skill-card, .project-card, .timeline-item, .certificate-card, .achievement-card, .info-box, .contact-container form, .resume-box"
-    );
+document.addEventListener("DOMContentLoaded", () => {
+    const selector = [
+        ".title",
+        ".home-content",
+        ".home-image",
+        ".skill-card",
+        ".project-card",
+        ".timeline-item",
+        ".certificate-filters",
+        ".certificate-card",
+        ".achievement-card",
+        ".info-box",
+        ".contact-container",
+        ".resume-box",
+        ".certificate-more-wrap"
+    ].join(", ");
 
-    revealElements.forEach((element) => {
-        // Add show state class to guarantee visibility
-        element.classList.add("show");
+    const elements = Array.from(document.querySelectorAll(selector));
+    if (!elements.length) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    elements.forEach((element) => {
+        element.classList.add("reveal");
+        const siblings = Array.from(element.parentElement.children).filter(
+            (child) => child.classList.contains("reveal")
+        );
+        const index = siblings.indexOf(element);
+        element.style.animationDelay = `${Math.min(index * 60, 320)}ms`;
     });
-}
 
-// Run immediately when page loads
-document.addEventListener("DOMContentLoaded", revealOnScroll);
-window.addEventListener("load", revealOnScroll);
-window.addEventListener("scroll", revealOnScroll);
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        elements.forEach((element) => element.classList.add("show"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    elements.forEach((element) => observer.observe(element));
+});
 
 // =========================
-// NAVBAR GLOW SHADOW
+// SIDEBAR SHADOW ON SCROLL
 // =========================
 window.addEventListener("scroll", () => {
     const sidebar = document.querySelector(".sidebar");
-    if (sidebar) {
-        if (window.scrollY > 50) {
-            sidebar.style.boxShadow = "0 0 30px rgba(124,58,237,.4)";
-        } else {
-            sidebar.style.boxShadow = "none";
-        }
+    if (!sidebar) return;
+
+    if (window.scrollY > 20) {
+        sidebar.style.boxShadow = "0 10px 32px -18px rgba(15, 23, 42, 0.2)";
+    } else {
+        sidebar.style.boxShadow = "";
     }
-});
+}, { passive: true });

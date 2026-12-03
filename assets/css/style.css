@@ -1,13 +1,59 @@
 /*======================================
-        GOOGLE FONT & RESET
+        DESIGN TOKENS & RESET
 ======================================*/
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+:root {
+    /* Surfaces */
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-muted: #F1F5F9;
+
+    /* Borders */
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --border-tint: #C7D2FE;
+
+    /* Typography colours */
+    --heading: #0F172A;
+    --body-text: #475569;
+    --muted: #64748B;
+
+    /* Accent */
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --primary-soft: #EEF2FF;
+    --accent-blue: #2563EB;
+    --accent-sky: #3B82F6;
+
+    /* Status */
+    --emerald-bg: #ECFDF5;
+    --emerald: #059669;
+    --emerald-border: #A7F3D0;
+    --amber-bg: #FFFBEB;
+    --amber: #B45309;
+    --amber-border: #FDE68A;
+
+    /* Shadows */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    --shadow-hover: 0 12px 28px -4px rgba(15, 23, 42, 0.1);
+    --shadow-float: 0 20px 40px -10px rgba(15, 23, 42, 0.15);
+
+    /* Motion */
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Layout */
+    --sidebar-width: 300px;
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 20px;
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 html {
@@ -15,29 +61,42 @@ html {
 }
 
 body {
-    background:
-        radial-gradient(circle at top left, rgba(124, 58, 237, .15), transparent 40%),
-        radial-gradient(circle at bottom right, rgba(59, 130, 246, .15), transparent 40%),
-        #080b16;
-    color: #fff;
+    background-color: var(--bg);
+    color: var(--body-text);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soft ambient radial mesh */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.07), transparent 32%),
+        radial-gradient(circle at 88% 22%, rgba(37, 99, 235, 0.06), transparent 34%),
+        radial-gradient(circle at 60% 92%, rgba(59, 130, 246, 0.05), transparent 36%);
 }
 
 /*======================================
         SCROLLBAR
 ======================================*/
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 9px;
 }
 ::-webkit-scrollbar-track {
-    background: #0f172a;
+    background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-    background: #7c3aed;
+    background: #CBD5E1;
     border-radius: 20px;
+    border: 2px solid #F1F5F9;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #9333ea;
+    background: #94A3B8;
 }
 
 /*======================================
@@ -50,6 +109,7 @@ body {
     width: 100%;
     height: 100%;
     z-index: -2;
+    pointer-events: none;
 }
 #particles-js canvas {
     width: 100%;
@@ -61,153 +121,192 @@ body {
         LAYOUT & MAIN STRUCTURE
 ======================================*/
 main, .main-content {
-    margin-left: 300px;
-    width: calc(100% - 300px);
-    transition: all 0.3s ease;
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    transition: all 0.3s var(--ease);
 }
 
 section {
-    min-height: 100vh;
-    padding: 80px 60px;
+    position: relative;
+    padding: 90px 60px;
+    scroll-margin-top: 24px;
 }
 
 /*======================================
         TYPOGRAPHY & TITLES
 ======================================*/
 .title {
-    margin-bottom: 50px;
+    margin-bottom: 48px;
 }
 .title h2 {
-    font-size: 42px;
-    font-weight: 700;
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--heading);
     position: relative;
     display: inline-block;
+    line-height: 1.15;
 }
 .title h2::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -10px;
-    width: 70%;
+    bottom: -12px;
+    width: 56px;
     height: 4px;
-    background: #7c3aed;
+    background: linear-gradient(135deg, var(--primary), var(--accent-sky));
     border-radius: 20px;
 }
 
 p {
-    color: #cbd5e1;
+    color: var(--body-text);
     line-height: 1.8;
 }
 
-.home span,
-.logo span,
 .highlight {
-    color: #7c3aed;
+    color: var(--primary);
 }
 
 ::selection {
-    background: #7c3aed;
+    background: var(--primary);
     color: #fff;
+}
+
+a {
+    color: inherit;
 }
 
 /*======================================
         BUTTONS
 ======================================*/
 .btn {
-    display: inline-block;
-    padding: 14px 30px;
-    background: #7c3aed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--primary);
     color: #fff;
     text-decoration: none;
-    border: none;
-    border-radius: 30px;
-    font-size: 16px;
+    border: 1.5px solid var(--primary);
+    border-radius: 12px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: .3s;
+    box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.5);
+    transition: var(--transition);
 }
 .btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 20px #7c3aed;
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.55);
 }
+.btn:active {
+    transform: translateY(0);
+}
+
 .btn2 {
-    display: inline-block;
-    padding: 14px 30px;
-    border: 2px solid #7c3aed;
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--heading);
     text-decoration: none;
-    border-radius: 30px;
+    border-radius: 12px;
     margin-left: 15px;
-    transition: .3s;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
 }
 .btn2:hover {
-    background: #7c3aed;
-    box-shadow: 0 0 20px #7c3aed;
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
 }
 
 /*======================================
         GLASS & CARDS
 ======================================*/
 .glass {
-    background: rgba(255, 255, 255, .05);
-    border: 1px solid rgba(255, 255, 255, .1);
-    backdrop-filter: blur(10px);
-    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
 }
 
 .card {
-    background: #111827;
-    border-radius: 20px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
     padding: 30px;
-    border: 1px solid rgba(255, 255, 255, .05);
-    transition: .4s;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
 }
 .card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 30px rgba(124, 58, 237, .5);
-}
-
-.skill-card,
-.project-card,
-.certificate-card,
-.achievement-card,
-.education-card {
-    transform-style: preserve-3d;
+    transform: translateY(-4px);
+    border-color: var(--border-tint);
+    box-shadow: var(--shadow-hover);
 }
 
 /*======================================
-        ANIMATIONS (VISIBLE DIRECTLY)
+        CARD SPOTLIGHT
 ======================================*/
-.title,
-.skill-card,
-.project-card,
-.timeline-item,
-.certificate-card,
-.achievement-card,
-.info-box,
-.contact-container form,
-.resume-box {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+.card-spotlight {
+    position: relative;
 }
-
-.fade-in,
-.title.show,
-.skill-card.show,
-.project-card.show,
-.timeline-item.show,
-.certificate-card.show,
-.achievement-card.show,
-.info-box.show,
-.contact-container form.show,
-.resume-box.show {
+.card-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        220px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(79, 70, 229, 0.07),
+        transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+    pointer-events: none;
+    z-index: 1;
+}
+.card-spotlight:hover::after {
     opacity: 1;
-    transform: translateY(0);
 }
 
 /*======================================
-     CUSTOM DUAL-CIRCLE CURSOR PRO
+        SCROLL REVEAL
+======================================*/
+.reveal {
+    opacity: 0;
+    translate: 0 20px;
+    will-change: opacity, translate;
+}
+.reveal.show {
+    opacity: 1;
+    translate: 0 0;
+    animation: revealUp 0.7s var(--ease) backwards;
+}
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        translate: 0 20px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/*======================================
+     CUSTOM DUAL-CIRCLE CURSOR
 ======================================*/
 html, body, a, button, .filter-btn, .certificate-btn {
     cursor: none !important;
@@ -216,7 +315,7 @@ html, body, a, button, .filter-btn, .certificate-btn {
 .cursor-dot {
     width: 6px;
     height: 6px;
-    background-color: #7c3aed;
+    background-color: var(--primary);
     position: fixed;
     top: 0;
     left: 0;
@@ -224,13 +323,13 @@ html, body, a, button, .filter-btn, .certificate-btn {
     border-radius: 50%;
     z-index: 9999;
     pointer-events: none;
-    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    transition: width 0.2s var(--ease), height 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .cursor-outline {
-    width: 36px;
-    height: 36px;
-    border: 2px solid #7c3aed;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--primary);
     position: fixed;
     top: 0;
     left: 0;
@@ -238,22 +337,21 @@ html, body, a, button, .filter-btn, .certificate-btn {
     border-radius: 50%;
     z-index: 9998;
     pointer-events: none;
-    box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
-    transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1), width 0.25s, height 0.25s, background-color 0.25s, border-color 0.25s;
+    box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.08);
+    transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1), width 0.25s var(--ease), height 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 
 .cursor-hover-active .cursor-dot {
     width: 4px;
     height: 4px;
-    background-color: #fff;
+    background-color: var(--primary-hover);
 }
 
 .cursor-hover-active .cursor-outline {
-    width: 48px;
-    height: 48px;
-    border-color: #fff;
-    background-color: rgba(124, 58, 237, 0.2);
-    box-shadow: 0 0 25px rgba(124, 58, 237, 0.7);
+    width: 46px;
+    height: 46px;
+    border-color: var(--primary);
+    background-color: rgba(79, 70, 229, 0.08);
 }
 
 /*==================================================
@@ -265,7 +363,7 @@ html, body, a, button, .filter-btn, .certificate-btn {
         width: 100% !important;
     }
     section {
-        padding: 80px 25px;
+        padding: 70px 25px;
     }
 }
 
@@ -279,11 +377,11 @@ html, body {
 
 /* Disable Custom Cursor on Touch Mobile Screens */
 @media (hover: none) and (pointer: coarse), (max-width: 768px) {
-    .cursor-dot, 
+    .cursor-dot,
     .cursor-outline {
         display: none !important;
     }
-    
+
     html, body, a, button, .filter-btn, .certificate-btn {
         cursor: auto !important;
     }
@@ -293,15 +391,15 @@ html, body {
 @media (max-width: 768px) {
 
     /* Section Sizing */
-    section, 
-    #certifications, 
-    #achievements, 
+    section,
+    #certifications,
+    #achievements,
     #education {
         padding: 50px 15px !important;
     }
 
-    .title h2, 
-    #certifications .title h2, 
+    .title h2,
+    #certifications .title h2,
     #achievements .title h2 {
         font-size: 32px !important;
         margin-bottom: 30px !important;
@@ -322,14 +420,13 @@ html, body {
         flex-direction: column !important;
         align-items: center !important;
         text-align: center !important;
-        background: #080b16 !important;
+        background: var(--surface) !important;
     }
 
     /* 2. FORCE AVATAR WRAPPER TO BE A PERFECT 1:1 CIRCLE */
     .sidebar-header,
     .sidebar .logo,
     .sidebar .logo-container,
-    .sidebar .profile-img,
     .sidebar .avatar-box,
     .sidebar .profile-card {
         width: 85px !important;
@@ -350,7 +447,7 @@ html, body {
     }
 
     /* Fix image stretching inside logo box */
-    .sidebar img, 
+    .sidebar img,
     .sidebar .logo img,
     .sidebar-header img {
         width: 45px !important;
@@ -360,8 +457,8 @@ html, body {
     }
 
     /* 3. Text & Name Collision Fix */
-    .sidebar h1, 
-    .sidebar h2, 
+    .sidebar h1,
+    .sidebar h2,
     .sidebar .logo-text,
     .sidebar .name {
         position: relative !important;
@@ -374,7 +471,7 @@ html, body {
     }
 
     /* 4. Compact Mobile Navigation Grid (4 Columns) */
-    .sidebar .nav-menu, 
+    .sidebar .nav-menu,
     .sidebar ul {
         display: grid !important;
         grid-template-columns: repeat(4, 1fr) !important;
@@ -385,7 +482,7 @@ html, body {
         padding: 0 !important;
     }
 
-    .sidebar .nav-menu a, 
+    .sidebar .nav-menu a,
     .sidebar ul li a {
         padding: 8px 4px !important;
         font-size: 11px !important;
@@ -397,7 +494,7 @@ html, body {
         text-align: center !important;
     }
 
-    .sidebar .nav-menu i, 
+    .sidebar .nav-menu i,
     .sidebar ul li a i {
         font-size: 15px !important;
         margin-bottom: 4px !important;
@@ -430,7 +527,7 @@ html, body {
     }
 
     /* Card Images */
-    .certificate-image, 
+    .certificate-image,
     .achievement-image-container {
         height: 180px !important;
     }
@@ -452,7 +549,7 @@ html, body {
         font-size: 26px !important;
     }
 
-    .certificate-card, 
+    .certificate-card,
     .achievement-card,
     .education-card {
         padding: 18px !important;
@@ -461,5 +558,24 @@ html, body {
     .certificate-content h3,
     .achievement-content h3 {
         font-size: 18px !important;
+    }
+}
+
+/*======================================
+        REDUCED MOTION
+======================================*/
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        translate: none !important;
+        animation: none !important;
     }
 }

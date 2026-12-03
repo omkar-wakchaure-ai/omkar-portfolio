@@ -1,173 +1,175 @@
 /*=========================
         PROJECTS
 =========================*/
-#projects{
-    padding-top:100px;
-    position:relative;
+#projects {
+    padding-top: 90px;
+    position: relative;
 }
-.project-container{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-    margin-top:50px;
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
 }
 
 /*=========================
       PROJECT CARD
 =========================*/
-.project-card{
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:20px;
-    overflow:hidden;
-    transition:.5s;
-    backdrop-filter:blur(10px);
-    position:relative;
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
-.project-card:hover{
-    box-shadow:0 0 35px rgba(124,58,237,.4);
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-tint);
+    box-shadow: var(--shadow-hover);
 }
-.project-image{
-    overflow:hidden;
-    height:220px;
+.project-image {
+    overflow: hidden;
+    height: 220px;
+    background: var(--surface-muted);
 }
-.project-image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:.5s;
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
 }
-.project-card:hover .project-image img{
-    transform:scale(1.1);
+.project-card:hover .project-image img {
+    transform: scale(1.04);
 }
-.project-content{
-    padding:25px;
+.project-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
-.project-content h3{
-    font-size:28px;
-    margin-bottom:15px;
+.project-content h3 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    margin-bottom: 12px;
 }
-.project-content p{
-    margin-bottom:20px;
-    font-size:15px;
+.project-content p {
+    margin-bottom: 20px;
+    font-size: 14.5px;
+    color: var(--body-text);
 }
 
 /*=========================
       TECHNOLOGY TAGS
 =========================*/
-.tech-stack{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:25px;
+.tech-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    margin-top: auto;
 }
-.tech-stack span{
-    padding:8px 15px;
-    background:#111827;
-    border-radius:30px;
-    color:#fff;
-    font-size:13px;
-    transition:.4s;
+.tech-stack span {
+    padding: 6px 13px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 500;
+    transition: var(--transition);
 }
-.tech-stack span:hover{
-    background:#7c3aed;
+.tech-stack span:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--border-tint);
 }
 
 /*=========================
         BUTTONS
 =========================*/
-.project-buttons{
-    display:flex;
-    gap:15px;
+.project-buttons {
+    display: flex;
+    gap: 12px;
 }
-.project-buttons a{
-    flex:1;
-    text-align:center;
-    padding:12px;
-    text-decoration:none;
-    border-radius:30px;
-    transition:.4s;
-    font-weight:600;
-}
-.live-btn{
-    background:#7c3aed;
-    color:#fff;
-}
-.code-btn{
-    border:2px solid #7c3aed;
-    color:#fff;
-}
-.live-btn:hover{
-    box-shadow:0 0 20px #7c3aed;
-}
-.code-btn:hover{
-    background:#7c3aed;
+.project-buttons a {
+    flex: 1;
+    text-align: center;
+    padding: 11px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: var(--transition);
+    font-weight: 600;
+    font-size: 14px;
 }
 
-/*=========================
-       OVERLAY EFFECT
-=========================*/
-.project-card::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:-100%;
-    width:100%;
-    height:100%;
-    background:linear-gradient(120deg, transparent, rgba(255,255,255,.08), transparent);
-    transition:.7s;
+/* Secondary (GitHub) */
+.project-buttons a {
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    color: var(--heading);
 }
-.project-card:hover::before{
-    left:100%;
+.project-buttons a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+    transform: translateY(-1px);
 }
-#projects::before{
-    content:"";
-    position:absolute;
-    width:350px;
-    height:350px;
-    background:#7c3aed;
-    border-radius:50%;
-    filter:blur(180px);
-    opacity:.15;
-    right:-100px;
-    top:100px;
-    z-index:-1;
+
+/* Primary (Live Demo) */
+.project-buttons a[href*="http"]:not([href*="github.com"]) {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 16px -8px rgba(79, 70, 229, 0.55);
+}
+.project-buttons a[href*="http"]:not([href*="github.com"]):hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px -8px rgba(79, 70, 229, 0.55);
 }
 
 /*=========================
     FOUR-COLUMN LAYOUT
 =========================*/
-@media(min-width:1100px){
-    .project-container{
-        grid-template-columns:repeat(4,1fr);
+@media(min-width: 1100px) {
+    .project-container {
+        grid-template-columns: repeat(4, 1fr);
     }
-    .project-image{
-        height:170px;
+    .project-image {
+        height: 170px;
     }
-    .project-content{
-        padding:18px;
+    .project-content {
+        padding: 18px;
     }
-    .project-content h3{
-        font-size:20px;
-        margin-bottom:10px;
+    .project-content h3 {
+        font-size: 19px;
+        margin-bottom: 10px;
     }
-    .project-content p{
-        font-size:13px;
-        margin-bottom:15px;
+    .project-content p {
+        font-size: 13px;
+        margin-bottom: 15px;
     }
-    .tech-stack{
-        gap:7px;
-        margin-bottom:18px;
+    .tech-stack {
+        gap: 6px;
+        margin-bottom: 18px;
     }
-    .tech-stack span{
-        padding:6px 11px;
-        font-size:11px;
+    .tech-stack span {
+        padding: 5px 10px;
+        font-size: 11px;
     }
-    .project-buttons{
-        gap:10px;
+    .project-buttons {
+        gap: 9px;
     }
-    .project-buttons a{
-        padding:10px;
-        font-size:13px;
+    .project-buttons a {
+        padding: 9px;
+        font-size: 12.5px;
     }
 }

@@ -40,7 +40,9 @@
     }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
@@ -634,7 +636,6 @@
     </div> <!-- Clean single closure of .achievement-container -->
 </section>
 
-    </div> </section>
         <section id="contact">
             <div class="title">
                 <h2>Contact Me</h2>
@@ -700,50 +701,6 @@
       
 
     
-        document.addEventListener("DOMContentLoaded", function() {
-            console.log("🚀 Standalone Filter Engine Loaded!");
-            
-            const buttons = document.querySelectorAll(".certificate-filters .filter-btn");
-            const cards = document.querySelectorAll(".certificate-container .certificate-card");
-
-            if (buttons.length === 0 || cards.length === 0) {
-                console.error("❌ Filter Error: Could not find buttons or cards. Check your classes!");
-                return;
-            }
-
-            buttons.forEach(function(btn) {
-                btn.onclick = function(e) {
-                    e.preventDefault();
-                    
-                    // 1. Reset active buttons
-                    buttons.forEach(b => b.classList.remove("active"));
-                    btn.classList.add("active");
-
-                    const filter = btn.getAttribute("data-filter");
-                    console.log("🎯 Filtering for:", filter);
-
-                    // 2. Loop through and toggle cards directly via inline styles
-                    cards.forEach(function(card) {
-                        const category = card.getAttribute("data-category");
-
-                        if (filter === "all" || category === filter) {
-                            card.style.setProperty("display", "block", "important");
-                            setTimeout(() => {
-                                card.style.opacity = "1";
-                                card.style.transform = "scale(1)";
-                            }, 10);
-                        } else {
-                            card.style.opacity = "0";
-                            card.style.transform = "scale(0.8)";
-                            setTimeout(() => {
-                                card.style.setProperty("display", "none", "important");
-                            }, 300);
-                        }
-                    });
-                };
-            });
-        });
-  
     </script>
     <div class="cursor-dot"></div>
 <div class="cursor-outline"></div>

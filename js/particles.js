@@ -1,16 +1,15 @@
 // =========================
-// CREATE CANVAS
+// ULTRA-LIGHT AMBIENT CANVAS
+// Slow-moving slate nodes at a very low opacity
 // =========================
 const canvas = document.createElement("canvas");
 const container = document.getElementById("particles-js");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (container) {
+if (container && !reduceMotion) {
     container.appendChild(canvas);
     const ctx = canvas.getContext("2d");
 
-    // =========================
-    // CANVAS SIZE
-    // =========================
     function resizeCanvas() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -18,33 +17,32 @@ if (container) {
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    // =========================
-    // PARTICLES ENGINE
-    // =========================
     const particles = [];
-    const particleCount = 80;
+    const particleCount = window.innerWidth < 768 ? 34 : 60;
 
     class Particle {
         constructor() {
             this.x = Math.random() * canvas.width;
             this.y = Math.random() * canvas.height;
-            this.radius = Math.random() * 3 + 1;
-            this.speedX = (Math.random() - 0.5) * 1;
-            this.speedY = (Math.random() - 0.5) * 1;
+            this.radius = Math.random() * 1.6 + 1;
+            this.speedX = (Math.random() - 0.5) * 0.18;
+            this.speedY = (Math.random() - 0.5) * 0.18;
         }
 
         update() {
             this.x += this.speedX;
             this.y += this.speedY;
 
-            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-            if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            if (this.x < -20) this.x = canvas.width + 20;
+            if (this.x > canvas.width + 20) this.x = -20;
+            if (this.y < -20) this.y = canvas.height + 20;
+            if (this.y > canvas.height + 20) this.y = -20;
         }
 
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = "#7c3aed";
+            ctx.fillStyle = "rgba(203, 213, 225, 0.35)";
             ctx.fill();
         }
     }
@@ -55,14 +53,14 @@ if (container) {
 
     function connectParticles() {
         for (let a = 0; a < particles.length; a++) {
-            for (let b = a; b < particles.length; b++) {
-                let dx = particles[a].x - particles[b].x;
-                let dy = particles[a].y - particles[b].y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
+            for (let b = a + 1; b < particles.length; b++) {
+                const dx = particles[a].x - particles[b].x;
+                const dy = particles[a].y - particles[b].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < 120) {
+                if (distance < 140) {
                     ctx.beginPath();
-                    ctx.strokeStyle = "rgba(124,58,237,0.15)";
+                    ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
                     ctx.lineWidth = 1;
                     ctx.moveTo(particles[a].x, particles[a].y);
                     ctx.lineTo(particles[b].x, particles[b].y);
@@ -72,33 +70,12 @@ if (container) {
         }
     }
 
-    const mouse = { x: null, y: null };
-    window.addEventListener("mousemove", (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    });
-
     function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         particles.forEach((particle) => {
             particle.update();
             particle.draw();
-
-            if (mouse.x && mouse.y) {
-                let dx = particle.x - mouse.x;
-                let dy = particle.y - mouse.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < 120) {
-                    ctx.beginPath();
-                    ctx.strokeStyle = "rgba(255,255,255,0.25)";
-                    ctx.moveTo(particle.x, particle.y);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    ctx.stroke();
-                }
-            }
         });
-
         connectParticles();
         requestAnimationFrame(animate);
     }
