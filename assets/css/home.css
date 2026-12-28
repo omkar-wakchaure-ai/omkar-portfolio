@@ -123,12 +123,43 @@
     color: var(--heading);
 }
 
-.home-content h1 span {
+.home-content h1 .drop-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.home-content h1 .drop-letter {
+    display: inline-block;
+    opacity: 0;
+    animation: letterDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--letter-index) * 0.045s);
+}
+
+.home-content h1 .highlight {
     background: linear-gradient(135deg, var(--primary), var(--accent-blue));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: var(--primary);
+}
+
+.home-content h1 .highlight .drop-letter {
+    background: linear-gradient(135deg, var(--primary), var(--accent-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--primary);
+}
+
+@keyframes letterDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .home-content h2 {
@@ -226,6 +257,7 @@
     justify-content: center;
     align-items: center;
     position: relative;
+    min-width: 0;
 }
 
 .home-image::before {
@@ -241,30 +273,63 @@
     pointer-events: none;
 }
 
-.home-image img {
-    width: 400px;
-    height: 400px;
-    max-width: 100%;
-    object-fit: cover;
+.profile-popout {
+    --profile-size: min(320px, 78vw);
+    position: relative;
+    flex: 0 0 var(--profile-size);
+    width: var(--profile-size);
+    height: var(--profile-size);
+}
+
+.profile-popout__circle {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
     border-radius: 50%;
-    border: 4px solid var(--surface);
+    background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
     box-shadow:
-        0 0 0 1.5px var(--border-tint),
-        0 20px 40px -10px rgba(15, 23, 42, 0.15);
-    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-    animation: profileFloat 5s ease-in-out infinite;
+        inset 0 0 0 3px #4F46E5,
+        0 0 35px rgba(79, 70, 229, 0.35),
+        0 0 70px rgba(59, 130, 246, 0.2);
+    animation: profileGlow 4s ease-in-out infinite;
 }
 
-.home-image img:hover {
-    transform: scale(1.02);
-    box-shadow:
-        0 0 0 1.5px var(--primary),
-        0 26px 50px -12px rgba(15, 23, 42, 0.2);
+.profile-popout__circle img,
+.profile-popout__popout img {
+    position: absolute;
+    top: -31.25%;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 156.25%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.4s var(--ease);
 }
 
-@keyframes profileFloat {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -6px; }
+.profile-popout__popout {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.profile-popout__popout img {
+    clip-path: inset(0 0 48% 0 round 0 0 50% 50%);
+}
+
+.profile-popout:hover img {
+    transform: scale(1.03);
+}
+
+@keyframes profileGlow {
+    0%, 100% {
+        box-shadow: inset 0 0 0 3px #4F46E5, 0 0 35px rgba(79, 70, 229, 0.35), 0 0 70px rgba(59, 130, 246, 0.2);
+    }
+    50% {
+        box-shadow: inset 0 0 0 3px #4F46E5, 0 0 42px rgba(79, 70, 229, 0.45), 0 0 78px rgba(59, 130, 246, 0.26);
+    }
 }
 
 /*=========================
@@ -287,10 +352,6 @@
 }
 
 @media (max-width: 768px) {
-    .home-image img {
-        width: 280px;
-        height: 280px;
-    }
     .home::after {
         right: 50%;
         transform: translateX(50%);

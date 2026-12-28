@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ".home-content",
         ".home-image",
         ".skill-card",
-        ".project-card",
         ".timeline-item",
         ".certificate-filters",
         ".certificate-card",

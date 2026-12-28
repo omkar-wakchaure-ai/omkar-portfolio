@@ -582,4 +582,9 @@ html, body {
         animation: none !important;
         transition: none !important;
     }
+    .drop-letter {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }

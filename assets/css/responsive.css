@@ -85,10 +85,6 @@
     .home-content h2 {
         font-size: 26px;
     }
-    .home-image img {
-        width: 280px;
-        height: 280px;
-    }
     .title h2 {
         font-size: 36px !important;
     }
@@ -151,10 +147,6 @@
     .home-content p {
         font-size: 15px;
     }
-    .home-image img {
-        width: 220px;
-        height: 220px;
-    }
     .stats div {
         width: 100%;
     }
@@ -184,9 +176,5 @@
     }
     .title h2 {
         font-size: 30px !important;
-    }
-    .home-image img {
-        width: 180px;
-        height: 180px;
     }
 }

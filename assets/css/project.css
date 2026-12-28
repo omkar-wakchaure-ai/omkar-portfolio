@@ -25,11 +25,33 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    opacity: 0;
+    transform: translateY(-50px);
 }
-.project-card:hover {
+.project-card.drop-visible {
+    animation: projectDropIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.project-card.drop-visible.drop-done {
+    animation: none;
+    opacity: 1;
+    transform: translateY(0);
+}
+.project-card:hover,
+.project-card.drop-visible.drop-done:hover {
     transform: translateY(-6px);
     border-color: var(--border-tint);
     box-shadow: var(--shadow-hover);
+}
+
+@keyframes projectDropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 .project-image {
     overflow: hidden;
@@ -172,5 +194,17 @@
     .project-buttons a {
         padding: 9px;
         font-size: 12.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+    .project-card:hover {
+        transform: none !important;
     }
 }
