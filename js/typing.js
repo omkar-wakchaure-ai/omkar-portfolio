@@ -40,7 +40,10 @@ function typeEffect() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    if (typing) {
-        typeEffect();
+    if (!typing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        typing.textContent = words[0];
+        return;
     }
+    typeEffect();
 });

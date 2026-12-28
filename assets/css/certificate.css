@@ -49,6 +49,8 @@
     color: var(--primary);
     border-color: var(--border-tint);
     background: var(--primary-soft);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
 }
 
 .filter-btn.active {
@@ -98,7 +100,7 @@
 }
 
 .certificate-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     border-color: var(--border-tint);
     box-shadow: var(--shadow-hover);
 }
@@ -119,7 +121,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s var(--ease);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .certificate-image::after {
@@ -133,7 +135,7 @@
 }
 
 .certificate-card:hover .certificate-image img {
-    transform: scale(1.04);
+    transform: scale(1.03);
 }
 
 .certificate-card:hover .certificate-image::after {
@@ -229,6 +231,7 @@
     background: var(--primary-soft);
     border-color: var(--primary);
     color: var(--primary-hover);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-card);
 }
 

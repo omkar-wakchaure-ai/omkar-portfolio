@@ -279,7 +279,8 @@
                         <h3>Ambient Scribe</h3>
                         <p>Intelligent ambient listening application that automatically transcribes and summarizes spoken audio in real-time.</p>
                         <div class="tech-stack"><span>Python</span><span>NLP</span><span>Speech-to-Text</span></div>
-                        <div class="project-buttons">     
+                        <div class="project-buttons">
+                            <a href="https://ambient-scribe-sigma.vercel.app/" target="_blank" rel="noopener noreferrer" class="code-btn">Live Demo</a>
                             <a href="https://github.com/omkar-wakchaure-ai/ambient-scribe" class="code-btn">GitHub</a>
                         </div>
                     </div>
@@ -661,6 +662,7 @@
 
     <script>
         window.onload = function() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
             console.log("🎯 Slideshow Started!");
             const techIcon = document.getElementById("techIcon");
             if (!techIcon) return;

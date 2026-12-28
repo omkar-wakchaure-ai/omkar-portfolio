@@ -17,8 +17,9 @@ if (document.readyState === "loading") {
 // ======================================
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll("nav ul li a");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-window.addEventListener("scroll", () => {
+const updateActiveNav = () => {
     let current = "";
     sections.forEach(section => {
         const sectionTop = section.offsetTop - 150;
@@ -28,22 +29,25 @@ window.addEventListener("scroll", () => {
     });
 
     navLinks.forEach(link => {
-        link.classList.remove("active");
-        if (link.getAttribute("href") === "#" + current) {
-            link.classList.add("active");
-        }
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
     });
-});
+};
+
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("load", updateActiveNav);
+updateActiveNav();
 
 // ======================================
 // SMOOTH SCROLL ROUTERS
 // ======================================
+const scrollBehavior = () => reduceMotion.matches ? "auto" : "smooth";
+
 navLinks.forEach(link => {
     link.addEventListener("click", function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute("href"));
         if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
+            target.scrollIntoView({ behavior: scrollBehavior() });
         }
     });
 });
@@ -55,7 +59,7 @@ document.querySelectorAll(".btn, .btn2").forEach(button => {
             e.preventDefault();
             const target = document.querySelector(href);
             if(target) {
-                target.scrollIntoView({ behavior: "smooth" });
+                target.scrollIntoView({ behavior: scrollBehavior() });
             }
         });
     }

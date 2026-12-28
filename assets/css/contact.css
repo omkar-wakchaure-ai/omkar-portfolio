@@ -27,7 +27,7 @@
 .info-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 24px;
     display: flex;
     align-items: center;
@@ -36,7 +36,7 @@
     transition: var(--transition);
 }
 .info-box:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     border-color: var(--border-tint);
     box-shadow: var(--shadow-hover);
 }
@@ -70,7 +70,7 @@
 .contact-container form {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 32px;
     box-shadow: var(--shadow-card);
 }

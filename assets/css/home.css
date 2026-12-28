@@ -197,7 +197,7 @@
 }
 
 .stats div:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     border-color: var(--border-tint);
     box-shadow: var(--shadow-hover);
 }
